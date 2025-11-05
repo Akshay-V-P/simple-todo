@@ -5,6 +5,8 @@ const PORT = process.env.PORT || 3000;
 const bcrypt = require('bcrypt');
 const session = require('express-session');
 const nocache = require('nocache');
+const hbs = require('hbs');
+const path = require('path');
 
 app.use(nocache());
 
@@ -22,7 +24,7 @@ app.use(express.json());
 app.use('/', userRoutes);
 
 app.set('view engine', 'hbs');
-app.set('views', './views');
+app.set('views', path.join(__dirname, 'views'))
 
 app.use(express.urlencoded({ extended: true }));
 
