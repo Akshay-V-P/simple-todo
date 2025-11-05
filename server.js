@@ -19,7 +19,7 @@ const userSession = session({
 app.use(userSession);
 
 app.use(express.json());
-app.use('/user', userRoutes);
+app.use('/', userRoutes);
 
 app.set('view engine', 'hbs');
 app.set('views', './views');
